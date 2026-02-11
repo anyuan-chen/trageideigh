@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tragedeigh — A</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .cover {
+    width: 1200px;
+    height: 800px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Soft orange wash */
+  .wash {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    background: #ff4500;
+  }
+  .wash-1 { width: 500px; height: 500px; top: -150px; right: -50px; opacity: 0.10; }
+  .wash-2 { width: 400px; height: 400px; bottom: -120px; left: -30px; opacity: 0.08; }
+
+  /* Floating tiles */
+  .tile {
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    background: #fff;
+    border: 1.5px solid rgba(0,0,0,0.06);
+    border-radius: 12px;
+    padding: 12px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04), 0 0 0 0.5px rgba(0,0,0,0.02);
+    white-space: nowrap;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tile .clue {
+    font-size: 15px;
+    font-weight: 700;
+    color: #18181b;
+    letter-spacing: 0.5px;
+  }
+  .tile .answer {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #ff4500;
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+  }
+
+  .t1  { top: 50px;  left: 40px;   transform: rotate(-5deg); opacity: 0.7; }
+  .t2  { top: 30px;  right: 60px;  transform: rotate(3deg); opacity: 0.5; }
+  .t3  { top: 180px; left: 160px;  transform: rotate(-2deg); opacity: 0.55; }
+  .t4  { top: 140px; right: 180px; transform: rotate(4deg); opacity: 0.45; }
+  .t5  { bottom: 160px; left: 50px;  transform: rotate(3deg); opacity: 0.6; }
+  .t6  { bottom: 50px; left: 200px; transform: rotate(-4deg); opacity: 0.5; }
+  .t7  { bottom: 40px; right: 50px; transform: rotate(2deg); opacity: 0.65; }
+  .t8  { bottom: 170px; right: 80px; transform: rotate(-3deg); opacity: 0.4; }
+  .t9  { top: 80px;  left: 420px;  transform: rotate(1deg); opacity: 0.35; }
+  .t10 { bottom: 100px; left: 430px; transform: rotate(-1deg); opacity: 0.3; }
+
+  /* Logo */
+  .logo {
+    position: relative;
+    z-index: 1;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 96px;
+    font-weight: 700;
+    color: #18181b;
+    letter-spacing: -3px;
+    line-height: 1;
+  }
+  .logo span {
+    color: #ff4500;
+  }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="wash wash-1"></div>
+    <div class="wash wash-2"></div>
+
+    <div class="tile t1">
+      <div class="clue">White Knee House Ton</div>
+      <div class="answer">Whitney Houston</div>
+    </div>
+    <div class="tile t2">
+      <div class="clue">I Scream</div>
+      <div class="answer">Ice Cream</div>
+    </div>
+    <div class="tile t3">
+      <div class="clue">Dew Wee Tee</div>
+      <div class="answer">Duty</div>
+    </div>
+    <div class="tile t4">
+      <div class="clue">Abe Rake Dab Rah</div>
+      <div class="answer">Abracadabra</div>
+    </div>
+    <div class="tile t5">
+      <div class="clue">Lack Toes In Toller Ant</div>
+      <div class="answer">Lactose Intolerant</div>
+    </div>
+    <div class="tile t6">
+      <div class="clue">Fur Oat Sin</div>
+      <div class="answer">Frozen</div>
+    </div>
+    <div class="tile t7">
+      <div class="clue">Purr Ants</div>
+      <div class="answer">Parents</div>
+    </div>
+    <div class="tile t8">
+      <div class="clue">Egg Sit</div>
+      <div class="answer">Exit</div>
+    </div>
+    <div class="tile t9">
+      <div class="clue">Sand Witch</div>
+      <div class="answer">Sandwich</div>
+    </div>
+    <div class="tile t10">
+      <div class="clue">Wick Ed</div>
+      <div class="answer">Wicked</div>
+    </div>
+
+    <div class="logo">trage<span>d</span>eigh</div>
+  </div>
+</body>
+</html>

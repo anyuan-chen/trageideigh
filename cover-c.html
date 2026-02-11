@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tragedeigh — C</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .cover {
+    width: 1200px;
+    height: 800px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  /* Soft grid */
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Logo with inline phoneme annotation */
+  .logo-area {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 108px;
+    font-weight: 700;
+    color: #18181b;
+    letter-spacing: -4px;
+    line-height: 1;
+    position: relative;
+  }
+
+  /* Each letter gets a phoneme pop-up */
+  .logo .letter {
+    display: inline-block;
+    position: relative;
+  }
+  .logo .letter .phon {
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #ff4500;
+    opacity: 0.55;
+    white-space: nowrap;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .logo .letter .phon.above { bottom: 100%; margin-bottom: 8px; }
+  .logo .letter .phon.below { top: 100%; margin-top: 10px; }
+
+  .logo .d {
+    color: #ff4500;
+  }
+
+  /* Connector lines */
+  .logo .letter .line {
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    background: #ff4500;
+    opacity: 0.15;
+  }
+  .logo .letter .line.above {
+    bottom: 100%;
+    height: 8px;
+  }
+  .logo .letter .line.below {
+    top: 100%;
+    height: 10px;
+  }
+
+  /* Scattered example bubbles */
+  .bubble {
+    position: absolute;
+    z-index: 1;
+    background: #fff;
+    border: 1.5px solid rgba(0,0,0,0.05);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #18181b;
+    white-space: nowrap;
+    user-select: none;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+  }
+  .bubble .eq {
+    color: #d4d4d8;
+    margin: 0 8px;
+    font-weight: 400;
+  }
+  .bubble .ans {
+    color: #ff4500;
+    font-weight: 400;
+    font-size: 12px;
+  }
+
+  .b1 { top: 60px;  left: 50px;   transform: rotate(-2deg); opacity: 0.65; }
+  .b2 { top: 50px;  right: 70px;  transform: rotate(1deg); opacity: 0.55; }
+  .b3 { top: 190px; right: 100px; transform: rotate(-1deg); opacity: 0.4; }
+  .b4 { bottom: 170px; left: 70px;  transform: rotate(2deg); opacity: 0.5; }
+  .b5 { bottom: 60px; right: 90px; transform: rotate(-1deg); opacity: 0.6; }
+  .b6 { bottom: 70px; left: 180px; transform: rotate(1deg); opacity: 0.35; }
+  .b7 { top: 160px; left: 120px;  transform: rotate(-3deg); opacity: 0.45; }
+  .b8 { bottom: 170px; right: 60px; transform: rotate(2deg); opacity: 0.3; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="bubble b1">I Scream<span class="eq">=</span><span class="ans">Ice Cream</span></div>
+    <div class="bubble b2">Purr Ants<span class="eq">=</span><span class="ans">Parents</span></div>
+    <div class="bubble b3">Sand Witch<span class="eq">=</span><span class="ans">Sandwich</span></div>
+    <div class="bubble b4">Egg Sit<span class="eq">=</span><span class="ans">Exit</span></div>
+    <div class="bubble b5">White Knee House Ton<span class="eq">=</span><span class="ans">Whitney Houston</span></div>
+    <div class="bubble b6">Fur Oat Sin<span class="eq">=</span><span class="ans">Frozen</span></div>
+    <div class="bubble b7">Lack Toes In Toller Ant<span class="eq">=</span><span class="ans">Lactose Intolerant</span></div>
+    <div class="bubble b8">Wick Ed<span class="eq">=</span><span class="ans">Wicked</span></div>
+
+    <div class="logo-area">
+      <div class="logo">
+        <span class="letter">
+          <span class="phon above">T R</span>
+          <span class="line above"></span>
+          t
+        </span><span class="letter">
+          <span class="phon above">AE</span>
+          <span class="line above"></span>
+          r
+        </span><span class="letter">a</span><span class="letter">g</span><span class="letter">e</span><span class="letter d">
+          d
+          <span class="line below"></span>
+          <span class="phon below">D</span>
+        </span><span class="letter">e</span><span class="letter">
+          i
+          <span class="line below"></span>
+          <span class="phon below">IY</span>
+        </span><span class="letter">g</span><span class="letter">
+          h
+          <span class="line below"></span>
+          <span class="phon below">—</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

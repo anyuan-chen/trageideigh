@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tragedeigh — B</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .cover {
+    width: 1200px;
+    height: 800px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Big bold orange shape */
+  .block {
+    position: absolute;
+    background: #ff4500;
+    border-radius: 24px;
+  }
+  .block-1 {
+    width: 380px; height: 260px;
+    top: -60px; right: -40px;
+    transform: rotate(8deg);
+    opacity: 0.9;
+  }
+  .block-2 {
+    width: 300px; height: 200px;
+    bottom: -50px; left: -30px;
+    transform: rotate(-6deg);
+    opacity: 0.85;
+  }
+  .block-3 {
+    width: 160px; height: 160px;
+    top: 200px; left: 60px;
+    transform: rotate(12deg);
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+  .block-4 {
+    width: 100px; height: 100px;
+    bottom: 200px; right: 120px;
+    transform: rotate(-8deg);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  .block-5 {
+    width: 220px; height: 80px;
+    top: 100px; left: 300px;
+    transform: rotate(-3deg);
+    opacity: 0.06;
+    border-radius: 16px;
+  }
+  .block-6 {
+    width: 180px; height: 60px;
+    bottom: 140px; right: 250px;
+    transform: rotate(5deg);
+    opacity: 0.06;
+    border-radius: 16px;
+  }
+
+  /* Text on the orange blocks */
+  .block-text {
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .bt-1 { top: 40px; right: 50px; transform: rotate(8deg); }
+  .bt-2 { top: 80px; right: 60px; transform: rotate(8deg); font-size: 11px; color: rgba(255,255,255,0.35); font-weight: 400; }
+  .bt-3 { bottom: 50px; left: 40px; transform: rotate(-6deg); }
+  .bt-4 { bottom: 20px; left: 50px; transform: rotate(-6deg); font-size: 11px; color: rgba(255,255,255,0.35); font-weight: 400; }
+
+  /* Logo */
+  .logo-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .logo {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 110px;
+    font-weight: 700;
+    color: #18181b;
+    letter-spacing: -4px;
+    line-height: 1;
+  }
+  .logo span {
+    color: #ff4500;
+  }
+
+  /* Strikethrough example underneath */
+  .example {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .example .from {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ff4500;
+    letter-spacing: 1px;
+  }
+  .example .arrow {
+    font-size: 20px;
+    color: #d4d4d8;
+  }
+  .example .to {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #a1a1aa;
+    text-decoration: line-through;
+    text-decoration-color: #d4d4d8;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="block block-1"></div>
+    <div class="block block-2"></div>
+    <div class="block block-3"></div>
+    <div class="block block-4"></div>
+    <div class="block block-5"></div>
+    <div class="block block-6"></div>
+
+    <div class="block-text bt-1">Lack Toes In Toller Ant</div>
+    <div class="block-text bt-2">Lactose Intolerant</div>
+    <div class="block-text bt-3">Purr Ants</div>
+    <div class="block-text bt-4">Parents</div>
+
+    <div class="logo-wrap">
+      <div class="logo">trage<span>d</span>eigh</div>
+      <div class="example">
+        <span class="from">White Knee Whose Tin</span>
+        <span class="arrow">=</span>
+        <span class="to">Whitney Houston</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

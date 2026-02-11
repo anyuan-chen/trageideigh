@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "trageideigh",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "permissions": {
+    "reddit": true,
+    "http": {
+      "domains": ["generativelanguage.googleapis.com"]
+    }
+  },
+  "settings": {
+    "global": {
+      "geminiApiKey": {
+        "type": "string",
+        "label": "Gemini API Key",
+        "isSecret": true
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create a new post",
+        "description": "tragedeigh",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Example form",
+        "description": "Show a simple form",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/example-form"
+      }
+    ]
+  },
+  "forms": {
+    "exampleForm": "/internal/form/example-submit"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-puzzles": {
+        "endpoint": "/internal/scheduler/daily-puzzles",
+        "cron": "0 0 * * *"
+      },
+      "extract-topics": {
+        "endpoint": "/internal/scheduler/extract-topics"
+      },
+      "generate-clues": {
+        "endpoint": "/internal/scheduler/generate-clues"
+      },
+      "select-puzzles": {
+        "endpoint": "/internal/scheduler/select-puzzles"
+      },
+      "generate-hints": {
+        "endpoint": "/internal/scheduler/generate-hints"
+      }
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onAppUpgrade": "/internal/triggers/on-app-upgrade"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "tragedeigh_dev"
+  }
+}

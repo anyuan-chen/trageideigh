@@ -1,0 +1,9 @@
+node_modules
+.DS_Store
+dist
+.env
+scripts/g.ts
+.Rhistory
+.vscode/
+redditapiclient.txt
+DEVVIT_DOCS.md
